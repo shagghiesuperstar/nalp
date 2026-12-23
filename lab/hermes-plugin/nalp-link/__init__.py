@@ -9,11 +9,11 @@ _CFG = {"kit_dir": "~/.hermes/neura1337/link-kit", "python": "/private/tmp/echo2
 def _kit(): return Path(os.path.expanduser(_CFG["kit_dir"]))
 
 
-def _conv():
-    """The kit's own codec, loaded from the kit folder so there is one copy of the language."""
+def _kit_module(name):
+    """A module loaded from the kit folder, so the language and the validity rule each exist once."""
     kit = str(_kit())
     if kit not in sys.path: sys.path.insert(0, kit)
-    spec = importlib.util.spec_from_file_location("nalp_kit_conv", str(_kit() / "conv.py"))
+    spec = importlib.util.spec_from_file_location("nalp_kit_" + name, str(_kit() / (name + ".py")))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -32,7 +32,7 @@ def _safe(fn):
 
 
 def codec(args):
-    conv = _conv()
+    conv = _kit_module("conv")
     out = []
     for item in args.get("items") or []:
         b = _to_bytes(conv, item)
@@ -44,21 +44,39 @@ def status(args):
     kit = _kit()
     r = subprocess.run(["bash", str(kit / "preflight.sh")], capture_output=True, text=True, timeout=60)
     busy = subprocess.run(["pgrep", "-f", "nalp-say.py"], capture_output=True, text=True).stdout.split()
-    runs = sorted((p for p in (kit / "runs").glob("nalp4?-A-*.json")), key=lambda p: p.stat().st_mtime)[-5:]
+    runs = sorted((kit / "runs").glob("nalp4?-A-*.json"), key=lambda p: p.stat().st_mtime)[-5:]
     return {"ready": r.returncode == 0 and not busy, "session_running": bool(busy), "checks": r.stdout.strip().splitlines(),
-            "recent_sessions": [p.stem[9:] for p in runs],
+            "recent_sessions": [p.stem.split("-", 2)[2] for p in runs],
             "note": "ready covers the machines only. Whether the room is clear is the operator's call."}
 
 
-def _lag(d):
-    t = [row[2] - row[3] for row in d.get("timing", [])]
-    return max(t) - min(t) if t else None
+def summary(label, wall_s):
+    """What a finished session delivered and whether it counts, read from the kit's result files. No audio."""
+    session = _kit_module("nalp_session")
+    D = session.load(label)
+    ca = D["A"].get("conversation", {})
+    rows = session.turns(D)
+    problems = session.problems(D)
+    nbytes = sum(x["bytes"] for _, _, x in rows)
+    air = 2 * max(D[s].get("slots_used") or 0 for s in "AB")
+    return {"label": label, "valid": not problems, "problems": problems,
+            "replies": [{"to": i, "said": x["text"]} for i, x in enumerate(ca.get("heard", []))],
+            "turns": [{"from": s, "text": x["text"], "hex": x["hex"], "bytes": x["bytes"], "t": x.get("t") is not None, "u": x.get("u"), "a": x.get("a")} for _, s, x in rows],
+            "metrics": {"turns": len(rows), "payload_bytes": nbytes, "text_chars": sum(len(x["text"]) for _, _, x in rows),
+                        "on_air_s": air, "wall_s": round(wall_s, 1), "setup_overhead_s": round(wall_s - air, 1),
+                        "s_per_turn_on_air": round(air / len(rows), 2) if rows else None,
+                        "payload_bytes_per_s_on_air": round(nbytes / air, 2) if air else None,
+                        "resends": {s: D[s].get("retransmits") for s in "AB"},
+                        "frames": session.frames(D),
+                        "clock_drift_ms": {s: session.drift_ms(D[s]) for s in "AB"}},
+            "transcript_sha256": ca.get("transcript_sha256"),
+            "evidence": ["runs/" + session.result_path(label, s).name for s in "AB"]}
 
 
 def talk(args):
-    conv, kit = _conv(), _kit()
     if args.get("room_clear") is not True:
         return {"error": "refused: nalp_talk plays audio on both Macs. Call it with room_clear true only after the operator has said the room is clear for this session."}
+    conv, kit = _kit_module("conv"), _kit()
     selftest, msgs = bool(args.get("selftest")), args.get("messages") or []
     if selftest == bool(msgs): return {"error": "give either messages or selftest true"}
     turns = [_to_bytes(conv, m) for m in msgs]
@@ -69,33 +87,8 @@ def talk(args):
     t0 = time.time()
     with open(kit / "runs" / (label + "-out.txt"), "w") as log:
         rc = subprocess.run(cmd, cwd=str(kit), stdout=log, stderr=subprocess.STDOUT, timeout=900).returncode
-    wall = time.time() - t0
-    try: da, db = (json.loads((kit / "runs" / ("nalp44-%s-%s.json" % (s, label))).read_text()) for s in "AB")
-    except Exception: return {"error": "session produced no result (coordinator rc %s). See runs/%s-out.txt in the kit." % (rc, label), "label": label}
-    ca, cb = da.get("conversation", {}), db.get("conversation", {})
-    rows = sorted([(x.get("queued_slot", 0), s, x) for s, c in (("A", ca), ("B", cb)) for x in c.get("sent", [])], key=lambda z: z[:2])
-    lag = {"A": _lag(da), "B": _lag(db)}
-    problems = []
-    for s, d in (("A", da), ("B", db)):
-        if d.get("state") != "MEASURED": problems.append("%s state %s (%s)" % (s, d.get("state"), d.get("reason")))
-        if d.get("flags"): problems.append("%s audio flags %s" % (s, d["flags"]))
-        if lag[s] is None or lag[s] > 200: problems.append("%s clock drift %s ms (limit 200)" % (s, lag[s]))
-    if not (ca.get("closed") and cb.get("closed") and ca.get("peer_closed") and cb.get("peer_closed")): problems.append("conversation not closed on both sides")
-    if ca.get("transcript_sha256") != cb.get("transcript_sha256"): problems.append("transcripts differ")
-    if any(x.get("t") is None for _, _, x in rows): problems.append("a turn has no transport confirmation")
-    nbytes = sum(x["bytes"] for _, _, x in rows)
-    air = 2 * max(da.get("slots_used") or 0, db.get("slots_used") or 0)
-    return {"label": label, "valid": not problems, "problems": problems,
-            "replies": [{"to": i, "said": x["text"]} for i, x in enumerate(ca.get("heard", []))],
-            "turns": [{"from": s, "text": x["text"], "hex": x["hex"], "bytes": x["bytes"], "t": x.get("t") is not None, "u": x.get("u"), "a": x.get("a")} for _, s, x in rows],
-            "metrics": {"turns": len(rows), "payload_bytes": nbytes, "text_chars": sum(len(x["text"]) for _, _, x in rows),
-                        "on_air_s": air, "wall_s": round(wall, 1), "setup_overhead_s": round(wall - air, 1),
-                        "s_per_turn_on_air": round(air / len(rows), 2) if rows else None,
-                        "payload_bytes_per_s_on_air": round(nbytes / air, 2) if air else None,
-                        "resends": {"A": da.get("retransmits"), "B": db.get("retransmits")},
-                        "frames_heard": {"A": [da.get("rx_frames_exact"), da.get("rx")], "B": [db.get("rx_frames_exact"), db.get("rx")]},
-                        "clock_drift_ms": lag},
-            "transcript_sha256": ca.get("transcript_sha256"), "evidence": ["runs/nalp44-A-%s.json" % label, "runs/nalp44-B-%s.json" % label]}
+    try: return summary(label, time.time() - t0)
+    except FileNotFoundError: return {"error": "session produced no result (coordinator rc %s). See runs/%s-out.txt in the kit." % (rc, label), "label": label}
 
 
 _ITEM = "NMN-1 text such as (? (× 6 7)) or (≔ #1 (+ 2 3)), or the same message as hex. ASCII * - / := are accepted for × − ÷ ≔."

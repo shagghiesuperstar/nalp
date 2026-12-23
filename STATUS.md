@@ -29,6 +29,7 @@ Hardware rows and simulation rows are separate. All hardware rows: one room, Mac
 | Link harness `batch44.py` delivers both inboxes exactly with 20 % of frames erased | VERIFIED | `lab/link-kit/evidence/sim44-e20.json` | 2026-12-22 |
 | The 20-turn conversation completes with identical transcripts at 20 % frame loss (7 and 3 resends) | VERIFIED | `lab/link-kit/evidence/sim44-conv-m6-e20.json` | 2026-12-22 |
 | Conversation layer software test: 20 turns, tamper detection, reason codes, text round trip | VERIFIED | `lab/link-kit/test_conv.py` | 2026-12-22 |
+| The reader and the Hermes plugin apply one shared validity rule; on the stored results it accepts the plugin session and rejects the drifted 1500-byte run | VERIFIED | `lab/link-kit/nalp_session.py`, `lab/hermes-plugin/nalp-link/test_plugin.py` | 2026-12-22 |
 
 ## Not built
 

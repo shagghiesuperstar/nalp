@@ -263,6 +263,7 @@ Fixed paths on this pair: Mac A control folder `/private/tmp/nalp30-ctrl`, Mac B
 | `restore.sh` | puts pinned files back after a reboot |
 | `batch44.py`, `bootstrap44.py` | link harness (resend protocol, chunking, live conversation) and Mac B's launcher |
 | `conv.py`, `test_conv.py` | conversation layer and text parser, with its software test (`python3 test_conv.py`, no audio) |
+| `nalp_session.py` | loads a session's two result files and applies the validity rule. `nalp-read.py` and the Hermes plugin both use it, so the rule exists once |
 | `echo30A.py`, `echo30B.py` | NALP 3.0 audio engines, pinned |
 | `nmn.py`, `nalp_hello.py` | NMN-1 codec and first-contact tool, standard library only |
 | `sim44_round.py` | offline two-sided simulation: `python -I sim44_round.py ERASE_FRACTION SEED [conv [HEX,..]]` from `/private/tmp/nalp30-ctrl`. No audio |
@@ -296,6 +297,6 @@ Folder: `~/.hermes/plugins/nalp-link/` on Mac A. It calls this kit and holds no 
 | `nalp_talk(messages, room_clear)` | one live conversation: returns the peer's replies, a per-turn record with the three acks, `valid`, and speed figures | audio on both Macs for 1 to 7 minutes |
 
 - `nalp_talk` refuses unless `room_clear` is exactly `true`. Pass it only when the operator has cleared the room for that session.
-- `nalp_talk` checks `flags` and the 0.2 s clock rule itself and returns `valid: false` with the reason when a session does not count.
-- State on 2026-12-22 `[VERIFIED]`: `hermes plugins doctor` passes with 3 tools registered. `python3 test_plugin.py` passes. One live session was run through the `nalp_talk` handler (`hp-1222-232818`, the worked example in section 2).
+- `nalp_talk` applies the same validity rule as `nalp-read.py` (`nalp_session.py`) and returns `valid: false` with the reasons when a session does not count.
+- State on 2026-12-22 `[VERIFIED]`: `hermes plugins doctor` passes with 3 tools registered. `python3 test_plugin.py` passes; it re-reads the stored `hp-1222-232818` and `bulk1` results, with no audio, to check that a good session counts and a drifted one does not. One live session was run through the `nalp_talk` handler (`hp-1222-232818`, the worked example in section 2).
 - The plugin is **installed but not enabled**. Enabling it gives every Hermes agent on Mac A a tool that plays audio in the room, so that is the operator's decision: `hermes plugins enable nalp-link`, then restart Hermes.
