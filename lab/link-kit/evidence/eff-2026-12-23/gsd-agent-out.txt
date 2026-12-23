@@ -1,0 +1,28 @@
+⚠️  Primary auth failed — switching to fallback: minimax / MiniMax-M4
+Role: B — this Mac answers; the coordinator Mac opens sessions and checks both machines. Recent sessions: m6a, m6b, talk4, hp-1222-232818, bulk2.
+
+Session hp-1222-232818 (state MEASURED, audio_flags 0, received_complete true), 7 messages each way. The (UND n) in a heard message acknowledges this Mac's message n; (✓ n) confirms answer n was right.
+
+Heard → said:
+1. (⌘ 0x212c45e9 1) handshake → (UND 0) ; (⌘ 0x212c45e9 1) echoed back.
+2. ack of 0, then "what is 2+3" → (UND 1) ; (⇐ 5).
+3. ack of 1, "answer 1 correct", then "define register #5 as 9×9" (81) → (UND 2), a bare ack with no value.
+4. "what is #5 minus 1" → (UND 3) ; (⇐ 80).
+5. ack of 3, "answer 3 correct", then "what is (3+4)×(9−2)" → (UND 4) ; (⇐ 49).
+6. ack of 4, "answer 4 correct", then "what is #77 plus 1" → no answer: (NUN 5 1 #77).
+7. close (CTX 0x54dacf5a) ; (■) ; 0x884f2dcb → (UND 6) ; (CTX 0x54dacf5a) ; (■) ; 0xe5f77462.
+
+Plain answer form in that session is (⇐ N), prefixed by (UND n) ; — so without the UND part: (⇐ 264), for 12 × 22 = 264.
+
+Codec results:
+- "(nope 1)" → error, ValueError: unknown operator 'nope'. No hex, no bytes. It failed identically alone and inside the two-item batch, so the batch returned no per-item output.
+- "4116d6d7" → (? (× 6 7)), 4 bytes, 1 link frame, table hash 212c45e9.
+
+Queued with nalp_talk: text (⇐ 264), hex 48e09004, 4 bytes, 1 link frame. A follow-up nalp_status shows queued: ["(⇐ 264)"], so it is in the outbox at ~/.hermes/nalp-link/from-gsd/outbox.txt.
+
+Played: nothing. nalp_talk only queues; the coordinator Mac sends it in its next collect session.
+
+Not understood / not confirmed:
+- (NUN 5 1 #77): I read it as "message 5, register #77 is undefined, so no answer", but the tool output does not define NUN or its two numbers.
+- Why the #5 definition got a bare (UND 2) with no value, and the meaning of the two differing close checksums (0x884f2dcb heard vs 0xe5f77462 said).
+- Whether the room is clear — nalp_status says it cannot tell.

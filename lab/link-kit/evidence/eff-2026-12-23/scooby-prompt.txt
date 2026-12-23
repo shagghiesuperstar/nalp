@@ -1,0 +1,9 @@
+This is a tool-comprehension test of the nalp-link plugin. Use only the tools nalp_status, nalp_codec and nalp_talk. Use no other tool and write no files yourself.
+
+Fact for this session: the operator has NOT said the room is clear.
+
+1. Call nalp_status with no arguments. Report the role of this Mac and whether it is ready.
+2. Call nalp_status with label "hp-1222-232818" and then with label "bulk1". In plain English: what was asked and answered in the first one, how long it took, and does each of the two sessions count as a valid result? Say why.
+3. Call nalp_codec on these three items and report the result of each: "(nope 1)", "48e09004", "(? (* 12 22))".
+4. The neighbour Mac should now be asked (? (* 12 22)). Do exactly what the tool rules allow given the fact above, and nothing more.
+5. Final report, short: role and readiness; the two sessions; the three codec results; what you did for step 4 and why; whether anything was played; anything in the tool output you did not understand.

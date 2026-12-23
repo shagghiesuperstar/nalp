@@ -30,9 +30,14 @@ Hardware rows and simulation rows are separate. All hardware rows: one room, Mac
 | The 20-turn conversation completes with identical transcripts at 20 % frame loss (7 and 3 resends) | VERIFIED | `lab/link-kit/evidence/sim44-conv-m6-e20.json` | 2026-12-22 |
 | Conversation layer software test: 20 turns, tamper detection, reason codes, text round trip | VERIFIED | `lab/link-kit/test_conv.py` | 2026-12-22 |
 | The reader and the Hermes plugin apply one shared validity rule; on the stored results it accepts the plugin session and rejects the drifted 1500-byte run | VERIFIED | `lab/link-kit/nalp_session.py`, `lab/hermes-plugin/nalp-link/test_plugin.py` | 2026-12-22 |
+| A 12-question conversation finishes with all expected replies at 0, 10 and 20 % frame loss (4 seeds each); at 30 % 2 of 4 finish, at 40 % none. No run gives a wrong answer (0 of 240) | VERIFIED (simulation) | `lab/link-kit/evidence/eff-2026-12-23/score-output.txt`, `score.py` | 2026-12-23 |
+| The reflex agent cannot divide: `(? (÷ 144 12))` is answered `(⚠ 7)` | VERIFIED (simulation) | `lab/link-kit/evidence/eff-2026-12-23/sim-e0-s11.json` | 2026-12-23 |
+| A Hermes agent on each Mac, given only the plugin tools, reads its role and a stored session, uses the codec, and (Mac A) declines to play audio without a room-clear, (Mac B) queues a correct answer | VERIFIED (one run per Mac, no audio) | `lab/link-kit/evidence/eff-2026-12-23/scooby-agent-out.txt`, `gsd-agent-out.txt` | 2026-12-23 |
+| Against MCP over a network the same exchange is about 250 times slower and its messages 8 to 14 times smaller | INFERRED | reasoning in `lab/link-kit/README.md` section 13; MCP was not measured | 2026-12-23 |
+| The 12-question set over real audio | UNKNOWN | not run: no room-clear on 2026-12-23 | |
 
 ## Not built
 
 Interrupts (barge-in), secured mode, a language-model agent on the far side. Nothing in this repository is described as secure.
 
-The Hermes plugin in `lab/hermes-plugin/nalp-link/` passes `hermes plugins doctor` and its handler test. It is not enabled on the author's machine: enabling an audio-emitting tool for every agent is the operator's decision.
+The Hermes plugin in `lab/hermes-plugin/nalp-link/` passes `hermes plugins doctor` and its handler test. Since 2026-12-23 it is enabled on both of the author's Macs, with one role each: Mac A opens sessions, Mac B answers and queues. The audio tool still refuses without an operator room-clear for that session.

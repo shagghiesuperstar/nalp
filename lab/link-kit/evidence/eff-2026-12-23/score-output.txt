@@ -1,0 +1,26 @@
+sim-e0-s11.json {'ok': True, 'asked': 12, 'right': 12, 'wrong': 0, 'erased': 0, 'slots': 97, 'turns': 28, 'resent_turns': 3, 'same': True, 'closed': True, 'bytes': 266}
+sim-e0-s12.json {'ok': True, 'asked': 12, 'right': 12, 'wrong': 0, 'erased': 0, 'slots': 97, 'turns': 28, 'resent_turns': 3, 'same': True, 'closed': True, 'bytes': 266}
+sim-e0-s13.json {'ok': True, 'asked': 12, 'right': 12, 'wrong': 0, 'erased': 0, 'slots': 97, 'turns': 28, 'resent_turns': 3, 'same': True, 'closed': True, 'bytes': 266}
+sim-e0-s14.json {'ok': True, 'asked': 12, 'right': 12, 'wrong': 0, 'erased': 0, 'slots': 97, 'turns': 28, 'resent_turns': 3, 'same': True, 'closed': True, 'bytes': 266}
+sim-e0.1-s11.json {'ok': True, 'asked': 12, 'right': 12, 'wrong': 0, 'erased': 5, 'slots': 113, 'turns': 28, 'resent_turns': 4, 'same': True, 'closed': True, 'bytes': 266}
+sim-e0.1-s12.json {'ok': True, 'asked': 12, 'right': 12, 'wrong': 0, 'erased': 6, 'slots': 105, 'turns': 28, 'resent_turns': 4, 'same': True, 'closed': True, 'bytes': 266}
+sim-e0.1-s13.json {'ok': True, 'asked': 12, 'right': 12, 'wrong': 0, 'erased': 8, 'slots': 121, 'turns': 28, 'resent_turns': 6, 'same': True, 'closed': True, 'bytes': 266}
+sim-e0.1-s14.json {'ok': True, 'asked': 12, 'right': 12, 'wrong': 0, 'erased': 10, 'slots': 113, 'turns': 28, 'resent_turns': 5, 'same': True, 'closed': True, 'bytes': 266}
+sim-e0.2-s11.json {'ok': True, 'asked': 12, 'right': 12, 'wrong': 0, 'erased': 25, 'slots': 151, 'turns': 28, 'resent_turns': 6, 'same': True, 'closed': True, 'bytes': 266}
+sim-e0.2-s12.json {'ok': True, 'asked': 12, 'right': 12, 'wrong': 0, 'erased': 22, 'slots': 135, 'turns': 28, 'resent_turns': 7, 'same': True, 'closed': True, 'bytes': 266}
+sim-e0.2-s13.json {'ok': True, 'asked': 12, 'right': 12, 'wrong': 0, 'erased': 30, 'slots': 169, 'turns': 28, 'resent_turns': 9, 'same': True, 'closed': True, 'bytes': 266}
+sim-e0.2-s14.json {'ok': True, 'asked': 12, 'right': 12, 'wrong': 0, 'erased': 40, 'slots': 175, 'turns': 28, 'resent_turns': 10, 'same': True, 'closed': True, 'bytes': 266}
+sim-e0.3-s11.json {'ok': True, 'asked': 12, 'right': 12, 'wrong': 0, 'erased': 50, 'slots': 161, 'turns': 28, 'resent_turns': 11, 'same': True, 'closed': True, 'bytes': 266}
+sim-e0.3-s12.json {'ok': False, 'asked': 12, 'right': 11, 'wrong': 0, 'erased': 65, 'slots': None, 'turns': 26, 'resent_turns': 13, 'same': False, 'closed': False, 'bytes': 224}
+sim-e0.3-s13.json {'ok': True, 'asked': 12, 'right': 12, 'wrong': 0, 'erased': 45, 'slots': 177, 'turns': 28, 'resent_turns': 10, 'same': True, 'closed': True, 'bytes': 266}
+sim-e0.3-s14.json {'ok': False, 'asked': 12, 'right': 11, 'wrong': 0, 'erased': 57, 'slots': None, 'turns': 25, 'resent_turns': 11, 'same': False, 'closed': False, 'bytes': 218}
+sim-e0.4-s11.json {'ok': False, 'asked': 10, 'right': 9, 'wrong': 0, 'erased': 81, 'slots': None, 'turns': 22, 'resent_turns': 13, 'same': False, 'closed': False, 'bytes': 184}
+sim-e0.4-s12.json {'ok': False, 'asked': 11, 'right': 10, 'wrong': 0, 'erased': 83, 'slots': None, 'turns': 23, 'resent_turns': 12, 'same': False, 'closed': False, 'bytes': 200}
+sim-e0.4-s13.json {'ok': False, 'asked': 12, 'right': 12, 'wrong': 0, 'erased': 70, 'slots': None, 'turns': 28, 'resent_turns': 11, 'same': False, 'closed': True, 'bytes': 266}
+sim-e0.4-s14.json {'ok': False, 'asked': 8, 'right': 7, 'wrong': 0, 'erased': 76, 'slots': None, 'turns': 18, 'resent_turns': 12, 'same': False, 'closed': False, 'bytes': 155}
+
+erase 0.0: completed 4/4; questions answered right 48/48; wrong answers 0; frames erased 0; mean slots 97; transcripts identical 4/4
+erase 0.1: completed 4/4; questions answered right 48/48; wrong answers 0; frames erased 29; mean slots 113; transcripts identical 4/4
+erase 0.2: completed 4/4; questions answered right 48/48; wrong answers 0; frames erased 117; mean slots 158; transcripts identical 4/4
+erase 0.3: completed 2/4; questions answered right 46/48; wrong answers 0; frames erased 217; mean slots 184; transcripts identical 2/4
+erase 0.4: completed 0/4; questions answered right 38/48; wrong answers 0; frames erased 310; mean slots 200; transcripts identical 0/4

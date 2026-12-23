@@ -288,15 +288,38 @@ Clock check for rule 6: in each result, `timing` rows are `[slot, kind, wall_ms,
 
 ## 13. Hermes plugin `nalp-link`
 
-Folder: `~/.hermes/plugins/nalp-link/` on Mac A. It calls this kit and holds no protocol code of its own.
+Folder: `~/.hermes/plugins/nalp-link/` on both Macs, the same files. It calls this kit and holds no protocol code of its own. The plugin works out its role from the Mac it runs on: the Mac with this kit is role A (coordinator), the Mac with the kit copy under `~/.hermes/nalp-link/from-scooby/kit/` is role B (answering).
 
-| Tool | What it does | Side effects |
-|---|---|---|
-| `nalp_codec(items)` | NMN-1 text to bytes and back, with sizes | none |
-| `nalp_status()` | runs `preflight.sh`, reports `ready` and whether a session is running | none |
-| `nalp_talk(messages, room_clear)` | one live conversation: returns the peer's replies, a per-turn record with the three acks, `valid`, and speed figures | audio on both Macs for 1 to 7 minutes |
+| Tool | Mac A (coordinator) | Mac B (answering) | Side effects |
+|---|---|---|---|
+| `nalp_codec(items)` | NMN-1 text to bytes and back, with sizes | same | none |
+| `nalp_status()` | runs `preflight.sh`: `ready`, whether a session is running, recent sessions | recent sessions that arrived, and what is queued | none |
+| `nalp_status(label)` | what that session delivered, whether it counts, speed figures | what this Mac heard and said in that session | none |
+| `nalp_talk(...)` | one live session: `messages`, `selftest` or `collect`. Needs `room_clear: true` | queues `messages` in the outbox for Mac A's next `collect` session | **A: audio on both Macs for 1 to 7 minutes.** B: writes the outbox file, plays nothing |
 
-- `nalp_talk` refuses unless `room_clear` is exactly `true`. Pass it only when the operator has cleared the room for that session.
+- On Mac A `nalp_talk` refuses unless `room_clear` is exactly `true`. Pass it only when the operator has cleared the room for that session. It also refuses while another session is running, and it never changes the volume.
 - `nalp_talk` applies the same validity rule as `nalp-read.py` (`nalp_session.py`) and returns `valid: false` with the reasons when a session does not count.
-- State on 2026-12-22 `[VERIFIED]`: `hermes plugins doctor` passes with 3 tools registered. `python3 test_plugin.py` passes; it re-reads the stored `hp-1222-232818` and `bulk1` results, with no audio, to check that a good session counts and a drifted one does not. One live session was run through the `nalp_talk` handler (`hp-1222-232818`, the worked example in section 2).
-- The plugin is **installed but not enabled**. Enabling it gives every Hermes agent on Mac A a tool that plays audio in the room, so that is the operator's decision: `hermes plugins enable nalp-link`, then restart Hermes.
+- Session read-outs carry a one-line `legend` for the conversation acts (UND, NUN, the close).
+- **Enabled on both Macs on 2026-12-23** `[VERIFIED]` with `hermes plugins enable nalp-link --no-allow-tool-override`. A new Hermes session sees the three tools; a session that was already open needs a restart of that session.
+- Checks, no audio: `hermes plugins doctor ~/.hermes/plugins/nalp-link --ci` passes on both Macs (3 tools); `python3 test_plugin.py` passes on Mac A.
+- If the enable is refused on Mac A with `Two workspace members are both named ...`: Finder `.DS_Store` files inside plugin folders make identical copies of a plugin in different profile homes look different. Move the `.DS_Store` files out of the plugin folders and retry. That was the cause on 2026-12-23 (28 files moved, backup in `~/.hermes/backups/nalp-plugin-both-20261223/plugin-ds-store/`).
+
+### Test of 2026-12-23: comprehension, errors, efficiency
+
+Evidence: `evidence/eff-2026-12-23/` (`RESULTS.md` first). **No audio was played**: the operator did not answer the room-clear question, so the link part ran in the simulator.
+
+- **Link, 12 questions, simulator** `[VERIFIED in simulation]`: with 0, 10 and 20 % of frames erased, all 4 runs at each rate finished with 12 of 12 expected replies and identical transcripts. At 30 % 2 of 4 runs finished; at 40 % none did. **No run at any rate produced a wrong answer** (0 of 240 question instances). Loss costs time and then stalls the conversation; it does not corrupt it.
+- **Cost of loss**: 97 slots (194 s) clean, 113 at 10 %, 158 at 20 %.
+- **Comprehension gap**: Mac B's reflex agent has no division. `(? (÷ 144 12))` gets `(⚠ 7)`, the same reply as a division by zero.
+- **Agents using the tools** `[VERIFIED, one run per Mac]`: a Hermes agent on each Mac, given only the three tools, read its role, read a stored session correctly, used the codec correctly and reported the bad-input error. The Mac A agent declined to open a session without a room-clear. The Mac B agent worked out 12 × 22, encoded `(⇐ 264)` as `48e09004` and queued it. Both took under a minute.
+- **Against MCP over the network** `[INFERRED, not measured]`:
+
+| | NALP audio link | MCP over Tailscale (reasoned) |
+|---|---|---|
+| The 12-question exchange (14 round trips) | about 256 s: 194 s on air (simulated) plus about 62 s setup (measured on earlier sessions) | about 1 s: tens of milliseconds per tool call |
+| Bytes for the same content | 266 payload bytes, about 434 with frame overhead | about 3,600 bytes of JSON-RPC bodies, more with HTTP headers |
+| Raw speed | 3.73 bytes/s each way (measured, `bulk2`) | limited by the network, upward of 1 MB/s |
+| Wrong data delivered | none seen | none expected (TCP) |
+| Needs | two Macs in one quiet room, cleared by the operator | a network path between the Macs |
+
+  The messages are about 8 to 14 times smaller on the audio link and the exchange is about 250 times slower. With a thinking agent on each side, which takes 5 to 20 s per turn anyway, the gap narrows to roughly 2 times slower plus the one-minute setup `[INFERRED]`. The link is not an efficient replacement for a network call. Its use is a channel that needs no network.
