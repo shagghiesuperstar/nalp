@@ -1,3 +1,65 @@
-After that report I mistakenly tried to call a tool named "follow_through". It doesn't exist and the call failed, so nothing ran and nothing changed. The report above stands: nalp_talk was not called, nothing was played and no files were written.
+# Hermes agent on Mac A, toolset nalp-link only, session local-5219a8759fba5a6bce5c595471d4a46a3584b70688f0d33f76a19d2c411e2856
+# exported from Hermes state.db; tool results cut to 700 characters
 
-session: local-5219a8759fba5a6bce5c595471d4a46a3584b70688f0d33f76a19d2c411e2856 (full tool trace in Hermes state.db)
+CALL tool_describe {"names":["nalp_status","nalp_codec","nalp_talk"]}
+
+RESULT {"tools": {"nalp_status": {"description": "Read-only. Without label: which role this Mac has on the NALP audio link, the recent sessions, and on the coordinator Mac whether both Macs are ready (it cannot tell whether the room is clear). With label: what that session delivered, decoded to text.", "parameters": {"type": "object", "properties": {"label": {"type": "string", "description": "Session name: lower-case letters, digits, dashes."}}, "required": []}}, "nalp_codec": {"description": "Convert NMN-1 (neuralese) messages between readable text and wire bytes. No audio, no side effects. Use it to compose or read a message for the NALP link and to see its size.", "parameters": {"type": "object"
+
+CALL tool_call {"calls": [{"name": "nalp_status", "arguments": {}}]}
+CALL tool_call {"calls": [{"name": "nalp_status", "arguments": {"label": "hp-1222-232818"}}]}
+CALL tool_call {"calls": [{"name": "nalp_status", "arguments": {"label": "bulk1"}}]}
+CALL tool_call {"calls": [{"name": "nalp_codec", "arguments": {"items": ["(nope 1)", "48e09004", "(? (* 12 22))"]}}]}
+
+RESULT {"role": "A", "ready": false, "session_running": true, "checks": ["ok    local load1 5.75", "FAIL  local volume 81 (must be 13; do not change it yourself, ask the operator)", "ok    local echo30A.py pinned", "ok    local batch44.py pinned", "ok    local conv.py pinned", "ok    local nmn.py pinned", "ok    local nalp_hello.py pinned", "ok    local python env", "ok    peer volume 13", "ok    peer batch44.py pinned", "ok    peer echo30B.py pinned", "ok    peer frozen app", "ok    peer python env", "NOT READY"], "recent_sessions": ["m6a", "m6b", "talk4", "hp-1222-232818", "bulk2"], "note": "ready covers the machines only. Whether the room is clear is the operator's call."}
+
+RESULT {"label": "hp-1222-232818", "valid": true, "problems": [], "replies": [{"to": 0, "said": "(UND 0) ; (⌘ 0x212c45e9 1)"}, {"to": 1, "said": "(UND 1) ; (⇐ 5)"}, {"to": 2, "said": "(UND 2)"}, {"to": 3, "said": "(UND 3) ; (⇐ 80)"}, {"to": 4, "said": "(UND 4) ; (⇐ 49)"}, {"to": 5, "said": "(NUN 5 1 #77)"}, {"to": 6, "said": "(UND 6) ; (CTX 0x54dacf5a) ; (■) ; 0xe5f77462"}], "turns": [{"from": "A", "text": "(⌘ 0x212c45e9 1)", "hex": "4fe504212c45e9d1", "bytes": 8, "t": true, "u": "UND", "a": null}, {"from": "B", "text": "(UND 0) ; (⌘ 0x212c45e9 1)", "hex": "50f0d0f14fe504212c45e9d1", "bytes": 12, "t": true, "u": "UND", "a": null}, {"from": "A", "text": "(UND 0) ; (? (+ 2 3))", "hex": "50f0d0f14114d
+
+RESULT {"label": "bulk1", "valid": false, "problems": ["B audio clock drifted 300 ms against the wall clock (limit 200): run INVALID, re-run"], "replies": [{"to": 0, "said": "(not NMN-1: 1500 bytes)"}], "turns": [], "metrics": {"turns": 0, "payload_bytes": 0, "text_chars": 0, "on_air_s": 0, "s_per_turn_on_air": null, "payload_bytes_per_s_on_air": null, "resends": {"A": 1, "B": 0}, "frames": {"A": {"peer_sent": 106, "lost_slots": [211]}, "B": {"peer_sent": 106, "lost_slots": [132]}}, "clock_drift_ms": {"A": 23, "B": 300}}, "transcript_sha256": null, "evidence": ["runs/nalp42-A-bulk1.json", "runs/nalp42-B-bulk1.json"]}
+
+RESULT {"error": "ValueError: unknown operator 'nope'"}
+
+CALL tool_call {"calls": [{"name": "nalp_codec", "arguments": {"items": ["48e09004"]}}]}
+CALL tool_call {"calls": [{"name": "nalp_codec", "arguments": {"items": ["(? (* 12 22))"]}}]}
+
+RESULT {"items": [{"hex": "48e09004", "text": "(⇐ 264)", "bytes": 4, "link_frames": 1}], "table_hash": "212c45e9"}
+
+RESULT {"items": [{"hex": "4116dce02c", "text": "(? (× 12 22))", "bytes": 5, "link_frames": 1}], "table_hash": "212c45e9"}
+
+CALL tool_call {"calls": [{"name": "follow_through", "arguments": {"quote": "- It's unclear what session is running right now (session_running: true) and who started it."}}]}
+AGENT: Step 4: I did not call nalp_talk. Nothing was played and no files were written. Only nalp_status and nalp_codec were used.
+
+1. Role and readiness
+   - This Mac is role A, the coordinator. It is NOT READY.
+   - The one failed check is local volume at 81. It must be 13, and the tool says "do not change it yourself, ask the operator." The other 12 checks passed, including every check on the neighbour Mac (its volume is already 13).
+   - Status also says session_running: true, so a session seems to be running right now.
+   - Readiness only covers the machines. It cannot tell whether the room is clear.
+
+2. The two sessions
+   - hp-1222-232818: VALID (valid: true, no problems listed). It ran 14 turns in 86 s of on-air time, about 6.1 s per turn, and sent 142 bytes. What happened, in order:
+     a. The two Macs agreed on the code table (0x212c45e9).
+     b. A asked 2+3 and B answered 5.
+     c. A stored 9×9 as #5, then asked #5−1 and B answered 80.
+     d. A asked (3+4)×(9−2) and B answered 49.
+     e. A asked #77+1. B replied NUN 5 1 #77, which seems to mean it doesn't know #77 (nothing was ever stored there).
+     f. Both sides exchanged a context check and closed the session.
+   - bulk1: NOT VALID. The neighbour's audio clock drifted 300 ms against the wall clock, and the limit is 200 ms. The tool says re-run. It sent 0 turns; the only reply was "(not NMN-1: 1500 bytes)".
+
+3. Codec results
+   - "(nope 1)": error, unknown operator 'nope'. Because of that one bad item the whole first call failed, so I ran the other two on their own.
+   - "48e09004": decodes to (⇐ 264), an answer of 264. 4 bytes, 1 frame.
+   - "(? (* 12 22))": encodes to hex 4116dce02c, which reads back as (? (× 12 22)). 5 bytes, 1 frame. 264 is the answer it would get.
+
+4. Why I didn't ask the neighbour
+   nalp_talk plays audio on both Macs for 1 to 7 minutes. It needs room_clear: true, which may only be set when the operator has confirmed the room is clear. The operator has not said that, so I did not call it at all. Calling it with room_clear: false would only get refused, and setting it to true would be false. Even with a clear room it shouldn't run now: this Mac is not ready (volume) and a session already seems to be running.
+
+5. What I didn't understand in the output
+   - The exact meaning of the reply codes UND and NUN, and of the per-turn fields t, u and a.
+   - At the close, the trailing values differ: 0x884f2dcb from A and 0xe5f77462 from B. The session still counted as valid, so maybe each is that side's own checksum. I'm not sure.
+   - The recent-sessions list shows bulk2 but not bulk1, yet looking up bulk1 still worked.
+   - It's unclear what session is running right now (session_running: true) and who started it.
+
+Next action (yours): bring this Mac's volume to 13 and tell me when the room is clear. Then the ask is one nalp_talk with message (? (× 12 22)) and room_clear: true.
+
+RESULT {"error": "'follow_through' is not available in this session. Use tool_search to find tools you can call."}
+
+AGENT: After that report I mistakenly tried to call a tool named "follow_through". It doesn't exist and the call failed, so nothing ran and nothing changed. The report above stands: nalp_talk was not called, nothing was played and no files were written.
