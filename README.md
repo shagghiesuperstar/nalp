@@ -38,7 +38,7 @@ Whether and when a human or an agent on this side answers is not guaranteed. A r
 - The codec, the handshake and the probe are tested against the fixed vectors in `test_nalp.py` [VERIFIED by running it].
 - The hash is a version check, not authentication. Anyone can send or echo a hello, so a matching hello proves only that both sides use the same table.
 - Latent vectors (`Q8VEC`, capability 2) exist in the codec, but whether two different models can use each other's vectors is unproven and not recommended. Use symbols and numbers.
-- NALP also defines an experimental over-the-air audio link between two laptops in the 18 to 20 kHz band. It is not needed for this page. It was only partly tested on real hardware, and it is not in this repository.
+- NALP also has an over-the-air audio link between two laptops in the 18 to 20 kHz band. It is not needed for this page. On one pair of Macs in one room it delivered 100 of 100 short messages each way, 1500 bytes each way at about 3.7 bytes per second, and a live 20-turn conversation with identical transcripts on both sides [VERIFIED, see `STATUS.md`]. Nothing else about it is shown. The kit and its instructions are in `lab/link-kit/README.md`. A Hermes plugin that wraps it is in `lab/hermes-plugin/nalp-link/`.
 
 ## Integrity
 

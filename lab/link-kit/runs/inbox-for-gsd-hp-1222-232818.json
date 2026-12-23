@@ -1,0 +1,190 @@
+{
+ "label": "hp-1222-232818",
+ "run": "edf8d316c78874ce",
+ "state": "MEASURED",
+ "audio_flags": 0,
+ "received_hex": [
+  "4fe504212c45e9d1",
+  "50f0d0f14114d2d3",
+  "50f0d1f143d145e6000516d9d9",
+  "4115e60005d1",
+  "50f0d3f143d3411614d3d415d9d2",
+  "50f0d4f143d44114e6004dd1",
+  "52f0e50454dacf5af14ae504884f2dcb"
+ ],
+ "received_complete": true,
+ "your_messages_confirmed": true,
+ "conversation": {
+  "role": "B",
+  "initiator": false,
+  "closed": true,
+  "peer_closed": true,
+  "turns_sent": 7,
+  "turns_heard": 7,
+  "sent": [
+   {
+    "n": 0,
+    "hex": "50f0d0f14fe504212c45e9d1",
+    "text": "(UND 0) ; (\u2318 0x212c45e9 1)",
+    "bytes": 12,
+    "u": "UND",
+    "a": null,
+    "needs_u": true,
+    "needs_a": false,
+    "queued_slot": 0,
+    "chunks": 1,
+    "attempts": 1,
+    "t": 4
+   },
+   {
+    "n": 1,
+    "hex": "50f0d1f148d5",
+    "text": "(UND 1) ; (\u21d0 5)",
+    "bytes": 6,
+    "u": "UND",
+    "a": "\u2713",
+    "needs_u": true,
+    "needs_a": true,
+    "queued_slot": 4,
+    "chunks": 1,
+    "attempts": 1,
+    "t": 8
+   },
+   {
+    "n": 2,
+    "hex": "50f0d2f1",
+    "text": "(UND 2)",
+    "bytes": 4,
+    "u": null,
+    "a": null,
+    "needs_u": false,
+    "needs_a": false,
+    "queued_slot": 8,
+    "chunks": 1,
+    "attempts": 1,
+    "t": 12
+   },
+   {
+    "n": 3,
+    "hex": "50f0d3f148e0a001",
+    "text": "(UND 3) ; (\u21d0 80)",
+    "bytes": 8,
+    "u": "UND",
+    "a": "\u2713",
+    "needs_u": true,
+    "needs_a": true,
+    "queued_slot": 12,
+    "chunks": 1,
+    "attempts": 1,
+    "t": 14
+   },
+   {
+    "n": 4,
+    "hex": "50f0d4f148e062",
+    "text": "(UND 4) ; (\u21d0 49)",
+    "bytes": 7,
+    "u": "UND",
+    "a": "\u2713",
+    "needs_u": true,
+    "needs_a": true,
+    "queued_slot": 14,
+    "chunks": 1,
+    "attempts": 1,
+    "t": 16
+   },
+   {
+    "n": 5,
+    "hex": "51f0d5d1e6004df1",
+    "text": "(NUN 5 1 #77)",
+    "bytes": 8,
+    "u": null,
+    "a": null,
+    "needs_u": false,
+    "needs_a": false,
+    "queued_slot": 16,
+    "chunks": 1,
+    "attempts": 1,
+    "t": 20
+   },
+   {
+    "n": 6,
+    "hex": "50f0d6f152f0e50454dacf5af14ae504e5f77462",
+    "text": "(UND 6) ; (CTX 0x54dacf5a) ; (\u25a0) ; 0xe5f77462",
+    "bytes": 20,
+    "u": null,
+    "a": null,
+    "needs_u": true,
+    "needs_a": false,
+    "queued_slot": 22,
+    "chunks": 2,
+    "attempts": 3,
+    "t": 34
+   }
+  ],
+  "heard": [
+   {
+    "n": 0,
+    "hex": "4fe504212c45e9d1",
+    "text": "(\u2318 0x212c45e9 1)",
+    "bytes": 8,
+    "u": "UND",
+    "slot": 0
+   },
+   {
+    "n": 1,
+    "hex": "50f0d0f14114d2d3",
+    "text": "(UND 0) ; (? (+ 2 3))",
+    "bytes": 8,
+    "u": "UND",
+    "slot": 4
+   },
+   {
+    "n": 2,
+    "hex": "50f0d1f143d145e6000516d9d9",
+    "text": "(UND 1) ; (\u2713 1) ; (\u2254 #5 (\u00d7 9 9))",
+    "bytes": 13,
+    "u": "UND",
+    "slot": 8
+   },
+   {
+    "n": 3,
+    "hex": "4115e60005d1",
+    "text": "(? (\u2212 #5 1))",
+    "bytes": 6,
+    "u": "UND",
+    "slot": 12
+   },
+   {
+    "n": 4,
+    "hex": "50f0d3f143d3411614d3d415d9d2",
+    "text": "(UND 3) ; (\u2713 3) ; (? (\u00d7 (+ 3 4) (\u2212 9 2)))",
+    "bytes": 14,
+    "u": "UND",
+    "slot": 14
+   },
+   {
+    "n": 5,
+    "hex": "50f0d4f143d44114e6004dd1",
+    "text": "(UND 4) ; (\u2713 4) ; (? (+ #77 1))",
+    "bytes": 12,
+    "u": "NUN 1",
+    "slot": 16
+   },
+   {
+    "n": 6,
+    "hex": "52f0e50454dacf5af14ae504884f2dcb",
+    "text": "(CTX 0x54dacf5a) ; (\u25a0) ; 0x884f2dcb",
+    "bytes": 16,
+    "u": "UND",
+    "end_hash_match": true,
+    "ctx_match": true,
+    "slot": 22
+   }
+  ],
+  "macros": {
+   "5": "(\u00d7 9 9)"
+  },
+  "ctx": "54dacf5a",
+  "transcript_sha256": "7a694621f834f00a18f1fce96d974466828defcc2ea3247e5e92c2e02812b6c2"
+ }
+}

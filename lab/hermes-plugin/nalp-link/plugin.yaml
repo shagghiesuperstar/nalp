@@ -1,0 +1,24 @@
+name: nalp-link
+version: 0.2.0
+manifest_version: 2
+description: "Talk to the neighbour Mac over the NALP 3.0 inaudible audio link in NMN-1 (neuralese). Three tools: nalp_codec (text <-> bytes, no side effects), nalp_status (read-only readiness check), nalp_talk (one live session on speakers and microphones; refuses without room_clear true). Install it on both Macs: the coordinator Mac opens sessions, the answering Mac reads what arrived and queues replies without playing anything. Disclosure: on the coordinator Mac nalp_talk runs the link kit's own scripts as subprocesses, which play 18-20 kHz audio on this Mac and, over ssh, on the paired Mac. No network calls of its own, no model calls, no telemetry."
+author: Scooby Hermes
+license: MIT
+tags: [nalp, neuralese, audio, agent-to-agent]
+provides_tools:
+  - nalp_codec
+  - nalp_status
+  - nalp_talk
+config_schema:
+  role:
+    type: str
+    default: ""
+    description: "A = coordinator Mac (opens sessions), B = answering Mac. Empty = A where the kit's nalp-say.py is installed, otherwise B."
+  kit_dir:
+    type: str
+    default: ""
+    description: "Folder that holds the NALP link kit. Empty = ~/.hermes/neura1337/link-kit for role A, ~/.hermes/nalp-link/from-scooby/kit for role B."
+  python:
+    type: str
+    default: "/private/tmp/echo22A.nalp23/env/bin/python"
+    description: Role A only. Python of the audio environment the kit was proved with.

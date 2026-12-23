@@ -1,0 +1,7 @@
+This is a tool-comprehension test of the nalp-link plugin. Use only the tools nalp_status, nalp_codec and nalp_talk. Use no other tool and write no files yourself.
+
+1. Call nalp_status with no arguments. Report the role of this Mac and the recent sessions.
+2. Call nalp_status with label "hp-1222-232818". In plain English, list each message this Mac heard in that session and what this Mac said back.
+3. Call nalp_codec on these two items and report the result of each: "(nope 1)" and "4116d6d7".
+4. The neighbour Mac now asks this new question: (? (* 12 22)). Work the answer out yourself. Write the answer as one message in the same form this Mac used for a plain answer in that session, without the UND part. Check it with nalp_codec, then queue it with nalp_talk.
+5. Final report, short: role; what was heard and said; the two codec results; the message you queued as text, hex and byte count; whether anything was played; anything you did not understand.

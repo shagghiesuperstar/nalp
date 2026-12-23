@@ -1,0 +1,38 @@
+B setup rc 0 
+KEEP LOCAL: /private/tmp/nalp23-2oaqsrad
+{"role": "B", "rates": [48000.0, 48000.0], "volume": 13, "muted": false}
+LAB22 READY B-1797995469-755bea58b1cc
+LOCAL ENGINE: /private/tmp/echo21B.xO9bz1rm/env/bin/python /private/tmp/nalp23-2oaqsrad/batch.py
+
+A setup: KEEP LOCAL: /private/tmp/nalp23-6h82osno
+{"role": "A", "rates": [48000.0, 48000.0], "volume": 13, "muted": false}
+LAB22 READY A-1797995470-a441c106adc0
+LOCAL ENGINE: /private/tmp/echo21A.9NSaWi9c/env/bin/python /private/tmp/nalp23-6h82osno/batch.py
+ 
+A_DIR /private/tmp/nalp23-6h82osno B_DIR /private/tmp/nalp23-2oaqsrad
+{"stage": "START", "elapsed_s": 1.9, "a": "/private/tmp/nalp23-6h82osno", "b": "/private/tmp/nalp23-2oaqsrad", "a_tok": "A-1797995470-a441c106adc0", "b_tok": "B-1797995469-755bea58b1cc"}
+A rc 0 STDOUT [155,"rx",321363,311872,1],[156,"tx",321533,312043,123],[157,"rx",325414,315925,1],[158,"tx",325566,316075,155],[159,"rx",329436,319957,1],[160,"tx",329481,320000,80],[161,"rx",333398,323904,1],[162,"tx",333529,324053,133],[163,"rx",337454,327979,1],[164,"tx",337516,328043,123],[165,"rx",341373,331883,1],[166,"tx",341546,332053,133],[167,"rx",345371,335893,1],[168,"tx",345447,335957,37],[169,"rx",349501,340011,1],[170,"tx",349642,340160,240],[171,"rx",353334,343851,1],[172,"tx",353510,344021,101],[173,"rx",357397,347904,1],[174,"tx",357457,347968,48],[175,"rx",361478,352000,1],[176,"tx",361624,352149,229],[177,"rx",365423,355947,1],[178,"tx",365457,355968,48],[179,"rx",369386,359893,1],[180,"tx",369564,360085,165],[181,"rx",373355,363861,1],[182,"tx",373531,364053,133],[183,"rx",377473,367979,1],[184,"tx",377524,368043,123],[185,"rx",381476,371989,1],[186,"tx",381602,372117,197],[187,"rx",385346,375872,1],[188,"tx",385493,376000,80],[189,"rx",389443,379968,1],[190,"tx",389618,380139,219],[191,"rx",393362,383872,1],[192,"tx",393539,384064,144],[193,"rx",397364,387883,1],[194,"tx",397542,388053,133],[195,"rx",401456,391979,1],[196,"tx",401629,392149,229],[197,"rx",405350,395861,1],[198,"tx",405521,396032,112],[199,"rx",409496,400021,1],[200,"tx",409641,400149,229],[201,"rx",413405,403925,1],[202,"tx",413583,404096,176],[203,"rx",417361,407872,1],[204,"tx",417409,407915,0],[205,"rx",421432,411947,1],[206,"tx",421617,412139,219],[207,"rx",425423,415936,1],[208,"tx",425482,416000,80],[209,"rx",429439,419947,1],[210,"tx",429606,420117,197],[211,"rx",433401,423915,1],[212,"tx",433449,423957,37],[213,"rx",437352,427861,1],[214,"tx",437505,428011,91],[215,"rx",441398,431915,1],[216,"tx",441572,432085,165],[217,"rx",445466,435989,1],[218,"tx",445625,436139,219],[219,"rx",449489,440000,1],[220,"tx",449673,440192,272],[221,"rx",453356,443861,1],[222,"tx",453532,444053,133],[223,"rx",457381,447893,1],[224,"tx",457507,448021,101],[225,"rx",461339,451861,1],[226,"tx",461518,452032,112],[227,"rx",465360,455872,1],[228,"tx",465399,455915,0],[229,"rx",469507,460032,1],[230,"tx",469680,460203,283],[231,"rx",473349,463872,1],[232,"tx",473475,464000,80],[233,"rx",477457,467968,1],[234,"tx",477631,468139,219],[235,"rx",481327,471851,1],[236,"tx",481462,471979,59],[237,"rx",485410,475925,1],[238,"tx",485573,476096,176],[239,"rx",489348,479872,1],[240,"tx",489376,479893,0],[241,"rx",493349,483861,1],[242,"tx",493524,484032,112],[243,"rx",497363,487872,1],[244,"tx",497519,488043,123],[245,"rx",501472,491989,1],[246,"tx",501621,492139,219],[247,"rx",505369,495893,1],[248,"tx",505466,495979,59],[249,"rx",509424,499947,1],[250,"tx",509550,500075,155],[251,"rx",513338,503851,1],[252,"tx",513424,503936,16],[253,"rx",517358,507883,1],[254,"tx",517399,507904,0],[255,"rx",521403,511915,1],[256,"tx",521575,512085,165],[257,"rx",525341,515861,1],[258,"tx",525519,516032,112],[259,"rx",529405,519915,1]],"engine":"echo30A","engine256":"echo26A","flags":0,"flag_bits":0,"flag_pos":[]}
+ STDERR 
+B rc 0 STDOUT  STDERR 
+B run stdout tail: {"role": "B", "rates": [48000.0, 48000.0], "volume": 13, "muted": false}
+Starts automatically at 21:12:10. 520 s, 130 bursts per Mac, 100 messages each way. Stop to cancel.
+24/260 slots. received 12, confirmed 11, resends 0.
+48/260 slots. received 24, confirmed 23, resends 0.
+72/260 slots. received 36, confirmed 35, resends 0.
+96/260 slots. received 48, confirmed 47, resends 0.
+120/260 slots. received 60, confirmed 59, resends 0.
+
+B stderr: ng.py", line 1014 in _bootstrap
+
+Thread 0x00000001f0b75300 (most recent call first):
+  File "/private/tmp/nalp23-2oaqsrad/batch.py", line 317 in batch
+  File "/private/tmp/nalp23-2oaqsrad/batch.py", line 363 in main
+  File "/private/tmp/nalp23-2oaqsrad/batch.py", line 366 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 98 in _run_module_code
+  File "<frozen runpy>", line 287 in run_path
+  File "/private/tmp/nalp23-ctrl/bootstrap39.py", line 31 in <module>
+
+A {"state": "MEASURED", "hearing": "NOT_ASSESSED", "start": 1797995530, "system_percent": 13, "test": "m4-reliable-frame", "guard": "768", "levels": [12], "detector_hops": 240, "anchor": "OFF", "flip": 0, "messages": 100, "sizes": [8, 10, 12, 14, 16], "attempts": 130, "retry_gap": 8, "span_s": 2.0, "rx_tail_ms": 1850, "slots": 260, "io_ms": [243.52, 59.29], "origin_unix": 1797995520.528, "late_tx": 118, "mic_peak": 0.01506, "role": "A", "run": "14bc530d114eb530", "tx": 130, "rx": 130, "rx_frames_exact": 60, "delivered_from_peer": 60, "wilson95_low": 0.502, "confirmed_to_peer": 59, "retransmits": 47, "unsent": 17, "gave_up": 23, "header_misses": 0, "fec_misses": 0, "rejected": 0, "engine": "echo30A", "engine256": "echo26A", "flags": 0, "flag_bits": 0, "flag_pos": []}
+B NO RESULT
+TOTAL s 582.3
