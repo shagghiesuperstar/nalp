@@ -1,0 +1,12 @@
+{
+ "label": "talk4",
+ "run": "7a73ee7bbea6354c",
+ "state": "MEASURED",
+ "audio_flags": 0,
+ "received_hex": [
+  "4116d6d7",
+  "4fe504212c45e9d1"
+ ],
+ "received_complete": true,
+ "your_messages_confirmed": true
+}

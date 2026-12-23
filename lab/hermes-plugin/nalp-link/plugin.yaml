@@ -1,0 +1,20 @@
+name: nalp-link
+version: 0.1.0
+manifest_version: 2
+description: "Talk to the neighbour Mac over the NALP 3.0 inaudible audio link in NMN-1 (neuralese). Three tools: nalp_codec (text <-> bytes, no side effects), nalp_status (read-only readiness check), nalp_talk (one live session on speakers and microphones; refuses without room_clear true). Disclosure: nalp_talk runs the link kit's own scripts as subprocesses, which play 18-20 kHz audio on this Mac and, over ssh, on the paired Mac. No network calls of its own, no model calls, no telemetry."
+author: Scooby Hermes
+license: MIT
+tags: [nalp, neuralese, audio, agent-to-agent]
+provides_tools:
+  - nalp_codec
+  - nalp_status
+  - nalp_talk
+config_schema:
+  kit_dir:
+    type: str
+    default: "~/.hermes/neura1337/link-kit"
+    description: Folder that holds the NALP link kit (nalp-say.py, preflight.sh, conv.py).
+  python:
+    type: str
+    default: "/private/tmp/echo22A.nalp23/env/bin/python"
+    description: Python of the audio environment the kit was proved with.

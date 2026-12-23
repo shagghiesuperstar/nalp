@@ -1,20 +1,24 @@
 """Run one NALP 3.0 link session between Scooby (Mac A) and GSD (Mac B). Both sides send in the same session.
 
-usage: nalp-say.py LABEL A_MSGS B_MSGS
+usage: nalp-say.py LABEL A_MSGS B_MSGS      fixed messages, decided before the session
+       nalp-say.py LABEL conv [HEX,HEX..]   live conversation: the conv.py agents on both Macs take turns on air.
+                                            With messages: hello, each message as one turn, the peer's reply to each,
+                                            then a close. Without: the M6 test script (20 turns, a macro, a repair).
+                                            The session ends by itself when both sides have closed.
   A_MSGS, B_MSGS   comma-separated hex messages, or "-" for nothing to send
   B_MSGS = "@"     send what the GSD agent queued in its own file on GSD:
                    ~/.hermes/nalp-link/from-gsd/outbox.txt  (one hex message per line, "#" lines ignored)
                    The same outbox content is never sent twice; GSD replaces the file to queue more.
-Writes runs/nalp42-A-LABEL.json and runs/nalp42-B-LABEL.json. "inbox" = messages received over the air.
+Writes runs/nalp44-A-LABEL.json and runs/nalp44-B-LABEL.json. "inbox" = messages received over the air.
 Read them with: nalp-read.py LABEL"""
 import hashlib, os, re, shlex, subprocess, sys
 from pathlib import Path
 LABEL = sys.argv[1]
 assert re.fullmatch(r"[a-z0-9][a-z0-9-]{0,30}", LABEL), "label: lower-case letters, digits, dashes"
-BATCH = "batch42.py"
+BATCH = "batch44.py"
 RUNS = Path(__file__).resolve().parent / "runs"
 RUNS.mkdir(exist_ok=True)
-assert not (RUNS / f"nalp42-A-{LABEL}.json").exists(), "label already used; pick a new one"
+assert not (RUNS / f"nalp44-A-{LABEL}.json").exists(), "label already used; pick a new one"
 
 def peer_outbox():
     path = os.environ.get("NALP_PEER_OUTBOX", ".hermes/nalp-link/from-gsd/outbox.txt")
@@ -37,12 +41,15 @@ def peer_outbox():
 
 def parse(arg):
     return [] if arg == "-" else [x.lower() for x in arg.split(",")]
-OUT = {"A": parse(sys.argv[2]), "B": peer_outbox() if sys.argv[3] == "@" else parse(sys.argv[3])}
+CONV = None
+if sys.argv[2] == "conv":
+    CONV = {"script": "turns", "initiator": "A", "turns": parse(sys.argv[3])} if len(sys.argv) > 3 else {"script": "m6", "initiator": "A"}
+OUT = {"A": [], "B": []} if CONV else {"A": parse(sys.argv[2]), "B": peer_outbox() if sys.argv[3] == "@" else parse(sys.argv[3])}
 for side in OUT.values():
     for x in side: assert re.fullmatch(r"(?:[0-9a-f]{2})+", x), "messages are hex, at least one byte"
-assert OUT["A"] or OUT["B"], "nothing to send"
+assert CONV or OUT["A"] or OUT["B"], "nothing to send"
 NCH = {k: sum(-(-len(bytes.fromhex(x))//15) for x in v) for k, v in OUT.items()}
-SLOTS = max(16, 2*max(NCH.values()) + 12)
+SLOTS = 200 if CONV else max(16, 2*max(NCH.values()) + 12)      # a conversation ends itself; 200 is only the ceiling
 assert SLOTS <= 260, "too much for one session: at most 124 chunks (1860 bytes) per side"
 print(f"session {LABEL}: {SLOTS} slots, {SLOTS*2} s on air, chunks A {NCH['A']} B {NCH['B']}", flush=True)
 import concurrent.futures
@@ -103,14 +110,14 @@ print("A_DIR", a_dir, "B_DIR", b_dir, flush=True)
 # B command json (0600) + bootstrap upload
 payload = json.dumps({"batch": b_dir + "/batch.py", "action": "run", "peer": a_tok}, separators=(",", ":"))
 for side, where in (("A", a_dir), ("B", b_dir)):
-    box = SCRATCH / f"nalp42-outbox-{side}-{LABEL}.json"
-    box.write_text(json.dumps({"slots": SLOTS, "messages": OUT[side]}))
+    box = SCRATCH / f"nalp44-outbox-{side}-{LABEL}.json"
+    box.write_text(json.dumps(dict({"slots": SLOTS, "messages": OUT[side]}, **({"conversation": CONV} if CONV else {}))))
     box.chmod(0o600)
     if side == "A":
         (Path(where) / "outbox.json").write_bytes(box.read_bytes())
     else:
         subprocess.run(["scp", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", str(box), "gsd:" + where + "/outbox.json"], check=True, timeout=30)
-lp = SCRATCH / ("nalp42-cmd-" + a_tok + ".json")
+lp = SCRATCH / ("nalp44-cmd-" + a_tok + ".json")
 lp.write_text(payload)
 lp.chmod(0o600)
 subprocess.run(["scp", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", str(lp), "gsd:" + COMMAND], check=True, timeout=30)
@@ -146,7 +153,7 @@ for label, path in (("A", a_dir), ("B", b_dir)):
     else:
         txt = remote(f"cat {path}/result.json", 30).stdout
     if txt:
-        out = SCRATCH / f"nalp42-{label}-{LABEL}.json"
+        out = SCRATCH / f"nalp44-{label}-{LABEL}.json"
         out.write_text(txt)
         try:
             d = json.loads(txt)
@@ -157,11 +164,12 @@ for label, path in (("A", a_dir), ("B", b_dir)):
         print(label, "NO RESULT", flush=True)
 # Tell the Mac B agent what it received: one new file per session in Scooby's lane of the shared folder on GSD.
 try:
-    da, db = (json.loads((SCRATCH / f"nalp42-{s}-{LABEL}.json").read_text()) for s in "AB")
+    da, db = (json.loads((SCRATCH / f"nalp44-{s}-{LABEL}.json").read_text()) for s in "AB")
     drop = SCRATCH / f"inbox-for-gsd-{LABEL}.json"
     drop.write_text(json.dumps({"label": LABEL, "run": db["run"], "state": db["state"], "audio_flags": db["flags"],
         "received_hex": db["inbox"], "received_complete": db["chunks_in"] == da["chunks_out"] == db["inbox_stopped_at"],
-        "your_messages_confirmed": db["chunks_confirmed"] == db["chunks_out"]}, indent=1) + "\n")
+        "your_messages_confirmed": db["chunks_confirmed"] == db["chunks_out"],
+        **({"conversation": db["conversation"]} if "conversation" in db else {})}, indent=1) + "\n")
     remote("mkdir -p .hermes/nalp-link/from-scooby/inbox", 20)
     r = subprocess.run(["scp", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", str(drop),
                         f"gsd:.hermes/nalp-link/from-scooby/inbox/{LABEL}.json"], capture_output=True, text=True, timeout=30)

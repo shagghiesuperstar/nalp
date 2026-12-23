@@ -1,0 +1,28 @@
+session talk4: 16 slots, 32 s on air, chunks A 2 B 1
+B setup rc 0 
+KEEP LOCAL: /private/tmp/nalp23-fn50b_wb
+{"role": "B", "rates": [48000.0, 48000.0], "volume": 13, "muted": false}
+LAB22 READY B-1798003455-f8a3eac9638e
+LOCAL ENGINE: /private/tmp/echo21B.xO9bz1rm/env/bin/python /private/tmp/nalp23-fn50b_wb/batch.py
+
+A setup: KEEP LOCAL: /private/tmp/nalp23-r1ms62t9
+{"role": "A", "rates": [48000.0, 48000.0], "volume": 13, "muted": false}
+LAB22 READY A-1798003456-1f2daee3d669
+LOCAL ENGINE: /private/tmp/echo21A.9NSaWi9c/env/bin/python /private/tmp/nalp23-r1ms62t9/batch.py
+ 
+A_DIR /private/tmp/nalp23-r1ms62t9 B_DIR /private/tmp/nalp23-fn50b_wb
+{"stage": "START", "elapsed_s": 2.5, "a": "/private/tmp/nalp23-r1ms62t9", "b": "/private/tmp/nalp23-fn50b_wb", "a_tok": "A-1798003456-1f2daee3d669", "b_tok": "B-1798003455-f8a3eac9638e"}
+A rc 0 STDOUT {"role": "A", "rates": [48000.0, 48000.0], "volume": 13, "muted": false}
+Starts automatically at 23:25:16. 32 s, 2 chunks to send. Stop to cancel.
+{"state":"MEASURED","hearing":"NOT_ASSESSED","start":1798003516,"system_percent":13,"test":"link-session","guard":"768","levels":[12],"detector_hops":240,"anchor":"OFF","flip":0,"sizes":[8,10,12,14,16],"attempts":2,"retry_gap":8,"span_s":2.0,"rx_tail_ms":1850,"slots":16,"io_ms":[243.52,59.29],"origin_unix":1798003506.756,"late_tx":7,"mic_peak":0.00545,"slots_used":16,"role":"A","run":"7a73ee7bbea6354c","tx":8,"rx":8,"rx_frames_exact":8,"chunks_out":2,"chunks_confirmed":2,"chunks_in":1,"inbox":["48e054"],"inbox_stopped_at":1,"retransmits":0,"unsent":0,"gave_up":0,"header_misses":1,"fec_misses":0,"rejected":0,"timing":[[0,"tx",4624,-4622,0],[1,"rx",13245,3997,1],[2,"tx",13411,4168,248],[3,"rx",17265,8008,1],[4,"tx",17449,8200,280],[5,"rx",21143,11890,1],[6,"tx",21316,12061,141],[7,"rx",25122,15880,1],[8,"tx",25270,16008,88],[9,"rx",29130,19869,1],[10,"tx",29270,20018,98],[11,"rx",33159,23901,1],[12,"tx",33324,24072,152],[13,"rx",37230,27976,1],[14,"tx",37374,28125,205],[15,"rx",41224,31965,1]],"engine":"echo30A","engine256":"echo26A","flags":0,"flag_bits":0,"flag_pos":[]}
+ STDERR 
+B rc 0 STDOUT  STDERR 
+B run stdout tail: {"role": "B", "rates": [48000.0, 48000.0], "volume": 13, "muted": false}
+Starts automatically at 23:25:16. 32 s, 1 chunks to send. Stop to cancel.
+{"state":"MEASURED","hearing":"NOT_ASSESSED","start":1798003516,"system_percent":13,"test":"link-session","guard":"768","levels":[12],"detector_hops":240,"anchor":"OFF","flip":0,"sizes":[8,10,12,14,16],"attempts":1,"retry_gap":8,"span_s":2.0,"rx_tail_ms":1850,"slots":16,"io_ms":[243.02,59.29],"origin_unix":1798003506.46,"late_tx":8,"mic_peak":0.01444,"slots_used":16,"role":"B","run":"7a73ee7bbea6354c","tx":8,"rx":8,"rx_frames_exact":8,"chunks_out":1,"chunks_confirmed":1,"chunks_in":2,"inbox":["4116d6d7","4fe504212c45e9d1"],"inbox_stopped_at":2,"retransmits":0,"unsent":0,"gave_up":0,"header_misses":0,"fec_misses":0,"rejected":0,"timing":[[0,"rx",11476,1929,1],[1,"tx",11692,2142,222],[2,"rx",15420,5875,1],[3,"tx",15644,6089,169],[4,"rx",19510,9971,1],[5,"tx",19723,10185,265],[6,"rx",23528,13982,1],[7,"tx",23757,14217,297],[8,"rx",27612,18057,1],[9,"tx",27839,18291,371],[10,"rx",31590,22046,1],[11,"tx",31813,22259,339],[12,"rx",35514,25971,1],[13,"tx",35738,26185,265],[14,"rx",39434,29875,1],[15,"tx",39660,30110,190]],"engine":"echo30B","engine256":"echo26B","flags":0,"flag_bits":0,"flag_pos":[]}
+
+B stderr: 
+A {"state": "MEASURED", "hearing": "NOT_ASSESSED", "start": 1798003516, "system_percent": 13, "test": "link-session", "guard": "768", "levels": [12], "detector_hops": 240, "anchor": "OFF", "flip": 0, "sizes": [8, 10, 12, 14, 16], "attempts": 2, "retry_gap": 8, "span_s": 2.0, "rx_tail_ms": 1850, "slots": 16, "io_ms": [243.52, 59.29], "origin_unix": 1798003506.756, "late_tx": 7, "mic_peak": 0.00545, "slots_used": 16, "role": "A", "run": "7a73ee7bbea6354c", "tx": 8, "rx": 8, "rx_frames_exact": 8, "chunks_out": 2, "chunks_confirmed": 2, "chunks_in": 1, "inbox": ["48e054"], "inbox_stopped_at": 1, "retransmits": 0, "unsent": 0, "gave_up": 0, "header_misses": 1, "fec_misses": 0, "rejected": 0, "engine": "echo30A", "engine256": "echo26A", "flags": 0, "flag_bits": 0}
+B {"state": "MEASURED", "hearing": "NOT_ASSESSED", "start": 1798003516, "system_percent": 13, "test": "link-session", "guard": "768", "levels": [12], "detector_hops": 240, "anchor": "OFF", "flip": 0, "sizes": [8, 10, 12, 14, 16], "attempts": 1, "retry_gap": 8, "span_s": 2.0, "rx_tail_ms": 1850, "slots": 16, "io_ms": [243.02, 59.29], "origin_unix": 1798003506.46, "late_tx": 8, "mic_peak": 0.01444, "slots_used": 16, "role": "B", "run": "7a73ee7bbea6354c", "tx": 8, "rx": 8, "rx_frames_exact": 8, "chunks_out": 1, "chunks_confirmed": 1, "chunks_in": 2, "inbox": ["4116d6d7", "4fe504212c45e9d1"], "inbox_stopped_at": 2, "retransmits": 0, "unsent": 0, "gave_up": 0, "header_misses": 0, "fec_misses": 0, "rejected": 0, "engine": "echo30B", "engine256": "echo26B", "flags": 0, "flag_bits": 0}
+inbox drop for Mac B rc 0 
+TOTAL s 94.7

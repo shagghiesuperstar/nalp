@@ -553,5 +553,442 @@
   "skipped": null,
   "decode_ms_max": 364
  },
- "bulk1_wall_s": 485.5
+ "bulk1_wall_s": 485.5,
+ "live_m6a": {
+  "harness": "batch43",
+  "run": "68042158f23e6fe6",
+  "wall_s": 168.6,
+  "A": {
+   "state": "MEASURED",
+   "flags": 0,
+   "slots_used": 53,
+   "lag_drift_ms": 20,
+   "rx_exact": 23,
+   "rx": 26,
+   "missed_slots": [
+    29,
+    49,
+    51
+   ],
+   "retransmits": 0,
+   "gave_up": 0,
+   "contrast_db_min": 30.0,
+   "mic_peak": 0.00521
+  },
+  "B": {
+   "state": "MEASURED",
+   "flags": 0,
+   "slots_used": 48,
+   "lag_drift_ms": 20,
+   "rx_exact": 24,
+   "rx": 24,
+   "missed_slots": [],
+   "retransmits": 0,
+   "gave_up": 0,
+   "contrast_db_min": 28.4,
+   "mic_peak": 0.01411
+  },
+  "turns": 20,
+  "payload_bytes": 187,
+  "text_chars": 432,
+  "on_air_s": 106,
+  "s_per_turn": 5.3,
+  "bytes_per_s_on_air": 1.76,
+  "transcripts_identical": true,
+  "transcript": "8d26afbb215be521",
+  "ctx_identical": true,
+  "closed": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "all_t": true,
+  "u": [
+   "UND",
+   "UND",
+   "UND",
+   "UND",
+   "NUN 1",
+   "UND",
+   "UND",
+   "UND",
+   "UND",
+   "UND"
+  ],
+  "a": [
+   null,
+   "⇐",
+   null,
+   "⇐",
+   null,
+   null,
+   "⇐",
+   "⚠ 7",
+   "⇐",
+   null
+  ],
+  "nun": [
+   [
+    4,
+    [
+     9
+    ]
+   ]
+  ],
+  "macros": {
+   "1": "(× 12 12)",
+   "9": "(− 20 6)"
+  },
+  "chunks": [
+   11,
+   11
+  ]
+ },
+ "live_m6b": {
+  "harness": "batch43",
+  "run": "a31018289016669d",
+  "wall_s": 135.6,
+  "A": {
+   "state": "MEASURED",
+   "flags": 0,
+   "slots_used": 37,
+   "lag_drift_ms": 22,
+   "rx_exact": 17,
+   "rx": 18,
+   "missed_slots": [
+    35
+   ],
+   "retransmits": 0,
+   "gave_up": 0,
+   "contrast_db_min": 30.1,
+   "mic_peak": 0.00368
+  },
+  "B": {
+   "state": "MEASURED",
+   "flags": 0,
+   "slots_used": 34,
+   "lag_drift_ms": 21,
+   "rx_exact": 17,
+   "rx": 17,
+   "missed_slots": [],
+   "retransmits": 0,
+   "gave_up": 0,
+   "contrast_db_min": 29.5,
+   "mic_peak": 0.00998
+  },
+  "turns": 20,
+  "payload_bytes": 187,
+  "text_chars": 432,
+  "on_air_s": 74,
+  "s_per_turn": 3.7,
+  "bytes_per_s_on_air": 2.53,
+  "transcripts_identical": true,
+  "transcript": "8d26afbb215be521",
+  "ctx_identical": true,
+  "closed": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "all_t": true,
+  "u": [
+   "UND",
+   "UND",
+   "UND",
+   "UND",
+   "NUN 1",
+   "UND",
+   "UND",
+   "UND",
+   "UND",
+   "UND"
+  ],
+  "a": [
+   null,
+   "⇐",
+   null,
+   "⇐",
+   null,
+   null,
+   "⇐",
+   "⚠ 7",
+   "⇐",
+   null
+  ],
+  "nun": [
+   [
+    4,
+    [
+     9
+    ]
+   ]
+  ],
+  "macros": {
+   "1": "(× 12 12)",
+   "9": "(− 20 6)"
+  },
+  "chunks": [
+   11,
+   11
+  ]
+ },
+ "live_talk4": {
+  "harness": "batch43",
+  "run": "7a73ee7bbea6354c",
+  "wall_s": 94.7,
+  "A": {
+   "state": "MEASURED",
+   "flags": 0,
+   "slots_used": 16,
+   "lag_drift_ms": 20,
+   "rx_exact": 8,
+   "rx": 8,
+   "missed_slots": [],
+   "retransmits": 0,
+   "gave_up": 0,
+   "contrast_db_min": 32.2,
+   "mic_peak": 0.00545
+  },
+  "B": {
+   "state": "MEASURED",
+   "flags": 0,
+   "slots_used": 16,
+   "lag_drift_ms": 21,
+   "rx_exact": 8,
+   "rx": 8,
+   "missed_slots": [],
+   "retransmits": 0,
+   "gave_up": 0,
+   "contrast_db_min": 28.5,
+   "mic_peak": 0.01444
+  }
+ },
+ "live_hp-1222-232818": {
+  "harness": "batch44",
+  "run": "edf8d316c78874ce",
+  "wall_s": 147.2,
+  "A": {
+   "state": "MEASURED",
+   "flags": 0,
+   "slots_used": 43,
+   "lag_drift_ms": 21,
+   "rx_exact": 16,
+   "rx": 21,
+   "missed_slots": [
+    25,
+    35,
+    37,
+    39,
+    41
+   ],
+   "retransmits": 0,
+   "gave_up": 0,
+   "contrast_db_min": 32.7,
+   "mic_peak": 0.00238
+  },
+  "B": {
+   "state": "MEASURED",
+   "flags": 0,
+   "slots_used": 35,
+   "lag_drift_ms": 20,
+   "rx_exact": 18,
+   "rx": 18,
+   "missed_slots": [],
+   "retransmits": 1,
+   "gave_up": 0,
+   "contrast_db_min": 27.2,
+   "mic_peak": 0.00718
+  },
+  "turns": 14,
+  "payload_bytes": 142,
+  "text_chars": 326,
+  "on_air_s": 86,
+  "s_per_turn": 6.14,
+  "bytes_per_s_on_air": 1.65,
+  "transcripts_identical": true,
+  "transcript": "7a694621f834f00a",
+  "ctx_identical": true,
+  "closed": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "all_t": true,
+  "u": [
+   "UND",
+   "UND",
+   "UND",
+   "UND",
+   "UND",
+   "NUN 1",
+   "UND"
+  ],
+  "a": [
+   null,
+   "⇐",
+   null,
+   "⇐",
+   "⇐",
+   null,
+   null
+  ],
+  "nun": [
+   [
+    5,
+    [
+     77
+    ]
+   ]
+  ],
+  "macros": {
+   "5": "(× 9 9)"
+  },
+  "chunks": [
+   8,
+   8
+  ]
+ },
+ "sim43-e20": {
+  "erased": 8,
+  "ok": {
+   "A_got_B": true,
+   "B_got_A": true
+  },
+  "slots": 38,
+  "turns": null,
+  "resends": [
+   1,
+   1
+  ],
+  "gave_up": [
+   0,
+   0
+  ]
+ },
+ "sim43-conv-e0-s1": {
+  "erased": 0,
+  "ok": true,
+  "slots": {
+   "B": 66,
+   "A": 71
+  },
+  "turns": 20,
+  "resends": [
+   0,
+   0
+  ],
+  "gave_up": [
+   0,
+   0
+  ]
+ },
+ "sim43-conv-e0.2-s3": {
+  "erased": 32,
+  "ok": true,
+  "slots": {
+   "B": 138,
+   "A": 143
+  },
+  "turns": 20,
+  "resends": [
+   7,
+   3
+  ],
+  "gave_up": [
+   0,
+   0
+  ]
+ },
+ "sim44-e20": {
+  "erased": 8,
+  "ok": {
+   "A_got_B": true,
+   "B_got_A": true
+  },
+  "slots": 38,
+  "turns": null,
+  "resends": [
+   1,
+   1
+  ],
+  "gave_up": [
+   0,
+   0
+  ]
+ },
+ "sim44-conv-m6-e20": {
+  "erased": 32,
+  "ok": true,
+  "slots": {
+   "B": 138,
+   "A": 143
+  },
+  "turns": 20,
+  "resends": [
+   7,
+   3
+  ],
+  "gave_up": [
+   0,
+   0
+  ]
+ },
+ "sim44-conv-turns-e20": {
+  "erased": 15,
+  "ok": true,
+  "slots": {
+   "B": 72,
+   "A": 77
+  },
+  "turns": 12,
+  "resends": [
+   1,
+   4
+  ],
+  "gave_up": [
+   0,
+   0
+  ]
+ },
+ "live_bulk2": {
+  "harness": "batch44",
+  "run": "0e2567a46eb19b9f",
+  "wall_s": 486.6,
+  "bytes_each_way": 1500,
+  "span_s": 402,
+  "bytes_per_s": 3.73,
+  "A": {
+   "state": "MEASURED",
+   "flags": 0,
+   "slots": 212,
+   "lag_drift_ms": 23,
+   "steps_over_30ms": [],
+   "rx_exact": 105,
+   "rx": 106,
+   "retransmits": 1,
+   "gave_up": 0,
+   "exact": true
+  },
+  "B": {
+   "state": "MEASURED",
+   "flags": 0,
+   "slots": 212,
+   "lag_drift_ms": 172,
+   "steps_over_30ms": [
+    [
+     64,
+     160
+    ]
+   ],
+   "rx_exact": 105,
+   "rx": 106,
+   "retransmits": 1,
+   "gave_up": 0,
+   "exact": true
+  }
+ },
+ "note_bulk1": "bulk1 is NOT a valid run: Mac B audio clock drift 300 ms > 200 ms limit. Use live_bulk2."
 }
