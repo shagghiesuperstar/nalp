@@ -1,0 +1,11 @@
+{
+ "label": "talk3",
+ "run": "8cbc5c9056527bd5",
+ "state": "MEASURED",
+ "audio_flags": 0,
+ "received_hex": [
+  "4116d6d7"
+ ],
+ "received_complete": true,
+ "your_messages_confirmed": true
+}

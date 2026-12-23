@@ -1,0 +1,557 @@
+{
+ "run8_A": {
+  "run": "e1f33a390b91aacc",
+  "byshape": {
+   "3": [
+    24,
+    24
+   ],
+   "1": [
+    24,
+    24
+   ]
+  },
+  "flags": 0,
+  "fec": 0,
+  "hdr": 1,
+  "mic": 0.04864
+ },
+ "run8_B": {
+  "run": "e1f33a390b91aacc",
+  "byshape": {
+   "3": [
+    23,
+    24
+   ],
+   "1": [
+    17,
+    24
+   ]
+  },
+  "flags": 0,
+  "fec": 7,
+  "hdr": 0,
+  "mic": 0.10611
+ },
+ "m4b_A": {
+  "run": "6753f2904a1e306b",
+  "state": "MEASURED",
+  "delivered": 100,
+  "wilson": 0.963,
+  "confirmed": 100,
+  "attempts": 100,
+  "retx": 0,
+  "gave_up": 0,
+  "unsent": 0,
+  "rx_exact": 130,
+  "rx": 130,
+  "hdr": 3,
+  "fec": 0,
+  "flags": 0,
+  "mic": 0.00342,
+  "late": 125,
+  "contrast": [
+   27,
+   29,
+   33
+  ]
+ },
+ "m4b_B": {
+  "run": "6753f2904a1e306b",
+  "state": "MEASURED",
+  "delivered": 100,
+  "wilson": 0.963,
+  "confirmed": 100,
+  "attempts": 100,
+  "retx": 0,
+  "gave_up": 0,
+  "unsent": 0,
+  "rx_exact": 130,
+  "rx": 130,
+  "hdr": 0,
+  "fec": 0,
+  "flags": 0,
+  "mic": 0.01605,
+  "late": 130,
+  "contrast": [
+   26,
+   28,
+   29
+  ]
+ },
+ "m4f_A": {
+  "run": "9c8a032067c087d3",
+  "state": "MEASURED",
+  "delivered": 100,
+  "wilson": 0.963,
+  "confirmed": 100,
+  "attempts": 101,
+  "retx": 1,
+  "gave_up": 0,
+  "unsent": 0,
+  "rx_exact": 129,
+  "rx": 130,
+  "hdr": 17,
+  "fec": 0,
+  "flags": 0,
+  "mic": 0.00461,
+  "late": 122,
+  "contrast": [
+   26,
+   31,
+   34
+  ]
+ },
+ "m4f_B": {
+  "run": "9c8a032067c087d3",
+  "state": "MEASURED",
+  "delivered": 100,
+  "wilson": 0.963,
+  "confirmed": 100,
+  "attempts": 100,
+  "retx": 0,
+  "gave_up": 0,
+  "unsent": 0,
+  "rx_exact": 129,
+  "rx": 130,
+  "hdr": 0,
+  "fec": 1,
+  "flags": 0,
+  "mic": 0.06966,
+  "late": 128,
+  "contrast": [
+   25,
+   29,
+   32
+  ]
+ },
+ "m4b_AtoB": {
+  "msgs": 100,
+  "bytes": 1200,
+  "span_s": 398.0,
+  "Bps": 3.02,
+  "bps": 24.1,
+  "air_s": 54.5,
+  "B_per_air_s": 22.0,
+  "lat_p50": 0.56,
+  "lat_p95": 0.6,
+  "lat_max": 0.6,
+  "first_try": 100
+ },
+ "m4b_BtoA": {
+  "msgs": 100,
+  "bytes": 1200,
+  "span_s": 398.0,
+  "Bps": 3.02,
+  "bps": 24.1,
+  "air_s": 54.5,
+  "B_per_air_s": 22.0,
+  "lat_p50": 0.56,
+  "lat_p95": 0.6,
+  "lat_max": 0.6,
+  "first_try": 100
+ },
+ "m4f_AtoB": {
+  "msgs": 100,
+  "bytes": 1200,
+  "span_s": 402.0,
+  "Bps": 2.99,
+  "bps": 23.9,
+  "air_s": 55.1,
+  "B_per_air_s": 21.8,
+  "lat_p50": 0.56,
+  "lat_p95": 0.6,
+  "lat_max": 16.6,
+  "first_try": 99
+ },
+ "m4f_BtoA": {
+  "msgs": 100,
+  "bytes": 1200,
+  "span_s": 398.0,
+  "Bps": 3.02,
+  "bps": 24.1,
+  "air_s": 54.5,
+  "B_per_air_s": 22.0,
+  "lat_p50": 0.56,
+  "lat_p95": 0.6,
+  "lat_max": 0.6,
+  "first_try": 100
+ },
+ "demo1_A": {
+  "run": "67becc18db61957e",
+  "state": "MEASURED",
+  "slots": 24,
+  "chunks_out": 6,
+  "chunks_confirmed": 6,
+  "chunks_in": 5,
+  "retransmits": 0,
+  "gave_up": 0,
+  "rx_frames_exact": 12,
+  "rx": 12,
+  "flags": 0,
+  "mic_peak": 0.00219,
+  "late_tx": 11,
+  "skipped_tx": null
+ },
+ "s1_41_A": {
+  "run": "f72669b248849fcf",
+  "state": "MEASURED",
+  "chunks_in": 1,
+  "chunks_confirmed": 2,
+  "chunks_out": 2,
+  "rx_frames_exact": 8,
+  "rx": 8,
+  "flags": 0,
+  "skipped_tx": null,
+  "late_tx": 7,
+  "reason": null
+ },
+ "s1_40_A": {
+  "run": "e761efaedc21143a",
+  "state": "STOPPED",
+  "chunks_in": 1,
+  "rx_frames_exact": 7,
+  "rx": 7,
+  "flags": 0,
+  "reason": "late TX"
+ },
+ "demo1_B": {
+  "run": "67becc18db61957e",
+  "state": "MEASURED",
+  "slots": 24,
+  "chunks_out": 5,
+  "chunks_confirmed": 5,
+  "chunks_in": 6,
+  "retransmits": 0,
+  "gave_up": 0,
+  "rx_frames_exact": 12,
+  "rx": 12,
+  "flags": 0,
+  "mic_peak": 0.00755,
+  "late_tx": 12,
+  "skipped_tx": null
+ },
+ "s1_41_B": {
+  "run": "f72669b248849fcf",
+  "state": "MEASURED",
+  "chunks_in": 2,
+  "chunks_confirmed": 1,
+  "chunks_out": 1,
+  "rx_frames_exact": 8,
+  "rx": 8,
+  "flags": 0,
+  "skipped_tx": null,
+  "late_tx": 8,
+  "reason": null
+ },
+ "s1_40_B": {
+  "run": "e761efaedc21143a",
+  "state": "MEASURED",
+  "chunks_in": 2,
+  "rx_frames_exact": 7,
+  "rx": 8,
+  "flags": 0,
+  "reason": null
+ },
+ "wilson_100_100": 0.963,
+ "sim39-e0": {
+  "erased": 0,
+  "ok": null,
+  "A": {
+   "delivered_from_peer": 100,
+   "chunks_in": null,
+   "retransmits": 0,
+   "gave_up": 0
+  },
+  "B": {
+   "delivered_from_peer": 100,
+   "chunks_in": null,
+   "retransmits": 2,
+   "gave_up": 0
+  }
+ },
+ "sim39-e15": {
+  "erased": 41,
+  "ok": null,
+  "A": {
+   "delivered_from_peer": 100,
+   "chunks_in": null,
+   "retransmits": 28,
+   "gave_up": 1
+  },
+  "B": {
+   "delivered_from_peer": 99,
+   "chunks_in": null,
+   "retransmits": 18,
+   "gave_up": 0
+  }
+ },
+ "sim39f-e25": {
+  "erased": 62,
+  "ok": null,
+  "A": {
+   "delivered_from_peer": 97,
+   "chunks_in": null,
+   "retransmits": 31,
+   "gave_up": 3
+  },
+  "B": {
+   "delivered_from_peer": 95,
+   "chunks_in": null,
+   "retransmits": 31,
+   "gave_up": 1
+  }
+ },
+ "sim40-e0": {
+  "erased": 0,
+  "ok": {
+   "A_got_B": true,
+   "B_got_A": true
+  },
+  "A": {
+   "delivered_from_peer": null,
+   "chunks_in": 5,
+   "retransmits": 0,
+   "gave_up": 0
+  },
+  "B": {
+   "delivered_from_peer": null,
+   "chunks_in": 7,
+   "retransmits": 1,
+   "gave_up": 0
+  }
+ },
+ "sim40-e20": {
+  "erased": 11,
+  "ok": {
+   "A_got_B": true,
+   "B_got_A": true
+  },
+  "A": {
+   "delivered_from_peer": null,
+   "chunks_in": 5,
+   "retransmits": 6,
+   "gave_up": 0
+  },
+  "B": {
+   "delivered_from_peer": null,
+   "chunks_in": 7,
+   "retransmits": 3,
+   "gave_up": 0
+  }
+ },
+ "sim41-e20": {
+  "erased": 6,
+  "ok": {
+   "A_got_B": true,
+   "B_got_A": true
+  },
+  "A": {
+   "delivered_from_peer": null,
+   "chunks_in": 5,
+   "retransmits": 1,
+   "gave_up": 0
+  },
+  "B": {
+   "delivered_from_peer": null,
+   "chunks_in": 7,
+   "retransmits": 0,
+   "gave_up": 0
+  }
+ },
+ "talk1_BtoA": {
+  "run": "79f9dbe82d606d5a",
+  "state": "MEASURED",
+  "slots": 24,
+  "msgs": 3,
+  "bytes": 42,
+  "chunks": 5,
+  "frames_ok": 12,
+  "frames": 12,
+  "peer_resends": 0,
+  "gave_up": 0,
+  "flags": 0,
+  "span_s": 18.0,
+  "Bps": 2.33,
+  "bps": 18.7,
+  "air_s": 2.7,
+  "duty": 0.149,
+  "lag_range_ms": 19,
+  "contrast": [
+   30,
+   32,
+   33
+  ],
+  "offs": [
+   346.9,
+   549.54
+  ],
+  "mic": 0.00217,
+  "late": 11,
+  "skipped": null,
+  "decode_ms_max": 68
+ },
+ "talk1_AtoB": {
+  "run": "79f9dbe82d606d5a",
+  "state": "MEASURED",
+  "slots": 24,
+  "msgs": 3,
+  "bytes": 59,
+  "chunks": 6,
+  "frames_ok": 12,
+  "frames": 12,
+  "peer_resends": 0,
+  "gave_up": 0,
+  "flags": 0,
+  "span_s": 22.0,
+  "Bps": 2.68,
+  "bps": 21.5,
+  "air_s": 3.3,
+  "duty": 0.149,
+  "lag_range_ms": 21,
+  "contrast": [
+   29,
+   30,
+   30
+  ],
+  "offs": [
+   156.88,
+   417.21
+  ],
+  "mic": 0.00817,
+  "late": 12,
+  "skipped": null,
+  "decode_ms_max": 321
+ },
+ "talk1_wall_s": 110.0,
+ "talk2_BtoA": {
+  "run": "d3126f6306a514ec",
+  "state": "MEASURED",
+  "slots": 16,
+  "msgs": 2,
+  "bytes": 11,
+  "chunks": 2,
+  "frames_ok": 8,
+  "frames": 8,
+  "peer_resends": 0,
+  "gave_up": 0,
+  "flags": 0,
+  "span_s": 6.0,
+  "Bps": 1.83,
+  "bps": 14.7,
+  "air_s": 1.0,
+  "duty": 0.168,
+  "lag_range_ms": 17,
+  "contrast": [
+   30,
+   32,
+   34
+  ],
+  "offs": [
+   360.58,
+   563.27
+  ],
+  "mic": 0.01437,
+  "late": 7,
+  "skipped": null,
+  "decode_ms_max": 68
+ },
+ "talk2_AtoB": {
+  "run": "d3126f6306a514ec",
+  "state": "MEASURED",
+  "slots": 16,
+  "msgs": 2,
+  "bytes": 12,
+  "chunks": 2,
+  "frames_ok": 8,
+  "frames": 8,
+  "peer_resends": 0,
+  "gave_up": 0,
+  "flags": 0,
+  "span_s": 6.0,
+  "Bps": 2.0,
+  "bps": 16.0,
+  "air_s": 1.0,
+  "duty": 0.168,
+  "lag_range_ms": 18,
+  "contrast": [
+   28,
+   30,
+   31
+  ],
+  "offs": [
+   162.56,
+   362.54
+  ],
+  "mic": 0.05769,
+  "late": 8,
+  "skipped": null,
+  "decode_ms_max": 285
+ },
+ "talk2_wall_s": 94.6,
+ "bulk1_BtoA": {
+  "run": "4d60542bf9871623",
+  "state": "MEASURED",
+  "slots": 212,
+  "msgs": 1,
+  "bytes": 1500,
+  "chunks": 100,
+  "frames_ok": 105,
+  "frames": 106,
+  "peer_resends": 0,
+  "gave_up": 0,
+  "flags": 0,
+  "span_s": 398.0,
+  "Bps": 3.77,
+  "bps": 30.2,
+  "air_s": 59.7,
+  "duty": 0.15,
+  "lag_range_ms": 23,
+  "contrast": [
+   15,
+   32,
+   35
+  ],
+  "offs": [
+   287.48,
+   756.62
+  ],
+  "mic": 0.03794,
+  "late": 98,
+  "skipped": null,
+  "decode_ms_max": 85
+ },
+ "bulk1_AtoB": {
+  "run": "4d60542bf9871623",
+  "state": "MEASURED",
+  "slots": 212,
+  "msgs": 1,
+  "bytes": 1500,
+  "chunks": 100,
+  "frames_ok": 105,
+  "frames": 106,
+  "peer_resends": 1,
+  "gave_up": 0,
+  "flags": 0,
+  "span_s": 402.0,
+  "Bps": 3.73,
+  "bps": 29.9,
+  "air_s": 60.3,
+  "duty": 0.15,
+  "lag_range_ms": 300,
+  "contrast": [
+   13,
+   30,
+   31
+  ],
+  "offs": [
+   163.79,
+   443.73
+  ],
+  "mic": 0.16269,
+  "late": 106,
+  "skipped": null,
+  "decode_ms_max": 364
+ },
+ "bulk1_wall_s": 485.5
+}

@@ -1,0 +1,33 @@
+"""Frozen app bootstrap: run only a validated, pinned NALP B command file."""
+import faulthandler
+import hashlib
+import json
+import re
+import runpy
+import sys
+from pathlib import Path
+
+EXPECTED_BATCH = "c82e99ffe52d20b958324dca7837952a451fd29d93f8958557544bf4c9af680f"
+PACKAGES = Path("/private/tmp/echo21B.xO9bz1rm/env/lib/python3.13/site-packages")
+command_path = Path("/private/tmp/nalp23-ctrl/command.json")
+command = json.loads(command_path.read_text())
+batch = Path(command["batch"]).resolve()
+action = command["action"]
+peer = command.get("peer")
+assert batch.parent.parent == Path("/private/tmp") and batch.name == "batch.py"
+assert batch.is_file() and hashlib.sha256(batch.read_bytes()).hexdigest() == EXPECTED_BATCH
+assert PACKAGES.is_dir(), "original experiment packages missing"
+assert not command_path.is_symlink() and command_path.stat().st_mode & 0o077 == 0
+if action == "ready":
+    args = ["ready"]
+else:
+    assert action == "run" and re.fullmatch(r"A-[0-9]{10}-[0-9a-f]{12}", peer or "")
+    args = ["run", peer]
+# This exact one-shot command is explicit inside the frozen app context.
+sys.argv = [str(batch), *args]
+faulthandler.dump_traceback_later(700, exit=True)
+sys.path.insert(0, str(PACKAGES))
+try:
+    runpy.run_path(str(batch), run_name="__main__")
+finally:
+    faulthandler.cancel_dump_traceback_later()
